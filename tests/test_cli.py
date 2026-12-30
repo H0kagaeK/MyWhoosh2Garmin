@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 from typer.testing import CliRunner
@@ -11,13 +12,19 @@ from mw2gc.fit_spoofer import inspect_fit_bytes
 from tests.conftest import build_mywhoosh_fit_bytes
 
 runner = CliRunner()
+_ANSI_RE = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
+
+
+def _plain(text: str) -> str:
+    return " ".join(_ANSI_RE.sub("", text).split())
 
 
 def test_cli_help() -> None:
     res = runner.invoke(app, ["--help"])
+    out = _plain(res.stdout)
     assert res.exit_code == 0
-    assert "MyWhoosh" in res.stdout
-    assert "schedule" in res.stdout
+    assert "MyWhoosh" in out
+    assert "schedule" in out
 
 
 def test_cli_spoof_and_inspect(tmp_path: Path, monkeypatch) -> None:
@@ -39,17 +46,19 @@ def test_cli_spoof_and_inspect(tmp_path: Path, monkeypatch) -> None:
     assert summary.serial_number == 3411111111
 
     inspect_res = runner.invoke(app, ["inspect", str(out_fit)])
+    inspect_out = _plain(inspect_res.stdout)
     assert inspect_res.exit_code == 0
-    assert "3843" in inspect_res.stdout
-    assert "3411111111" in inspect_res.stdout
+    assert "3843" in inspect_out
+    assert "3411111111" in inspect_out
 
 
 def test_cli_status_on_clean_home(tmp_path: Path, monkeypatch) -> None:
     monkeypatch.setenv("MW2GC_HOME", str(tmp_path / "clean_home"))
     res = runner.invoke(app, ["status"])
+    out = _plain(res.stdout)
     assert res.exit_code == 0
-    assert "Garmin Edge 1040" in res.stdout
-    assert "No activities recorded yet" in res.stdout
+    assert "Garmin Edge 1040" in out
+    assert "No activities recorded yet" in out
 
 
 def test_cli_spoof_vivoactive_and_custom_product_id(tmp_path: Path, monkeypatch) -> None:

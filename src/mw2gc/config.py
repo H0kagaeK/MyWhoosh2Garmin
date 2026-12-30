@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 import os
 import random
 import tomllib
@@ -9,7 +10,10 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import keyring
+from keyring.errors import KeyringError
 from pydantic import BaseModel, Field, field_validator
+
+logger = logging.getLogger(__name__)
 
 KEYRING_SERVICE = "mw2gc"
 KEYRING_MYWHOOSH_USER = "mywhoosh_password"
@@ -285,7 +289,10 @@ def save_config(config: AppConfig, paths: AppPaths) -> None:
 
 def store_secret(key: str, secret: str) -> None:
     """Store a credential in the OS keyring (Windows Credential Manager)."""
-    keyring.set_password(KEYRING_SERVICE, key, secret)
+    try:
+        keyring.set_password(KEYRING_SERVICE, key, secret)
+    except KeyringError as exc:
+        logger.warning("Could not save credential '%s' to OS keyring: %s", key, exc)
 
 
 def get_secret(key: str, env_var: str | None = None) -> str | None:
@@ -294,4 +301,8 @@ def get_secret(key: str, env_var: str | None = None) -> str | None:
         env_val = os.environ.get(env_var)
         if env_val:
             return env_val
-    return keyring.get_password(KEYRING_SERVICE, key)
+    try:
+        return keyring.get_password(KEYRING_SERVICE, key)
+    except KeyringError as exc:
+        logger.debug("OS keyring unavailable for '%s': %s", key, exc)
+        return None

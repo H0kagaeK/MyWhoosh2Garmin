@@ -318,8 +318,9 @@ def resolve_asset_path(filename: str) -> Path | None:
 
 
 def load_app_icon() -> QIcon:
-    """Load the application icon (.ico preferred on Windows, fallback .png)."""
-    for fname in ("logo.ico", "logo.png"):
+    """Load the application icon (.ico preferred on Windows, .png elsewhere)."""
+    order = ("logo.ico", "logo.png") if sys.platform == "win32" else ("logo.png", "logo.ico")
+    for fname in order:
         path = resolve_asset_path(fname)
         if path is not None:
             icon = QIcon(str(path))
