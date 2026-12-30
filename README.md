@@ -57,7 +57,7 @@ Choose from built-in presets in **Accounts & Settings**, or select **Custom Garm
 ## Installation
 
 ### Option A: Standalone Windows `.exe` (Easiest — No Python Required)
-1. Download `MyWhoosh2Garmin.exe` from the [GitHub Releases](../../releases) page.
+1. Download `MyWhoosh2Garmin.exe` from the [GitHub Releases](https://github.com/H0kagaeK/MyWhoosh2Garmin/releases) page.
 2. Double-click `MyWhoosh2Garmin.exe` to launch the app.
 
 ### Option B: Run From Source on Windows
@@ -67,8 +67,8 @@ Choose from built-in presets in **Accounts & Settings**, or select **Custom Garm
 
 ### Option C: macOS / Linux / Developer Install
 ```bash
-git clone <your-repo-url>
-cd FitFiles
+git clone https://github.com/H0kagaeK/MyWhoosh2Garmin.git
+cd MyWhoosh2Garmin
 python -m venv .venv
 source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 pip install -e .
