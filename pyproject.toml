@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mw2gc"
+version = "0.1.0"
+description = "Desktop app & CLI to harvest MyWhoosh rides, spoof Garmin device FIT metadata, and upload to Garmin Connect."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Bryan Michalak" }]
+requires-python = ">=3.12"
+dependencies = [
+    "mywhoosh-api-client>=0.21.0",
+    "fit-tool>=0.10.0",
+    "garminconnect>=0.3.23",
+    "curl_cffi>=0.14.0",
+    "ua-generator>=2.0.0",
+    "PySide6>=6.11.0",
+    "typer>=0.20.0",
+    "rich>=14.0.0",
+    "keyring>=25.0.0",
+    "pydantic>=2.10.0",
+    "winotify>=1.1.0; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+build = [
+    "pyinstaller>=6.0.0",
+    "pillow>=10.0.0",
+]
+
+[project.scripts]
+mw2gc = "mw2gc.cli:app"
+
+[project.gui-scripts]
+mw2gc-gui = "mw2gc.gui:launch_gui"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

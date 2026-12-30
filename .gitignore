@@ -1,0 +1,35 @@
+# Virtual environments & Python caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Packaging & build outputs
+build/
+dist/
+*.spec.bak
+
+# Local app state, credentials, and activity files (never commit!)
+*.fit
+*.db
+*.sqlite*
+config.toml
+.env
+.env.*
+sessions/
+staging/
+logs/
+*.log
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
